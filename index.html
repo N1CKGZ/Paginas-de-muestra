@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Páginas de Muestra · Archivo Web de N1CKGZ</title>
+    <meta
+      name="description"
+      content="Archivo editorial interactivo con cinco sitios web publicados en vivo para óptica, estética, barbería, repostería y gastronomía."
+    />
+    <meta name="theme-color" content="#F6F7F6" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/reset.css" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/layout.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/styles/motion.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+    <header class="masthead">
+      <div class="scroll-progress" aria-hidden="true"></div>
+      <div class="container masthead-inner">
+        <a class="brand" href="#inicio">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Páginas de Muestra</span>
+          <span class="brand-sub">Archivo Web</span>
+        </a>
+
+        <nav class="masthead-nav" aria-label="Navegación principal">
+          <a class="nav-link" href="#destacado">Destacado</a>
+          <a class="nav-link" href="#catalogo">Catálogo</a>
+          <a class="nav-link" href="#contacto">Contacto</a>
+        </nav>
+
+        <div class="masthead-right">
+          <span class="site-count" data-site-count>05 sitios publicados</span>
+          <button
+            id="menu-toggle"
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 8h16" />
+              <path d="M4 16h16" />
+            </svg>
+            <span>Menú</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido-principal">
+      <!-- 1. Immediate Editorial Opener -->
+      <section id="inicio" class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <h1 class="hero-headline" data-split-hero>
+              Cinco sitios web en producción, hechos para abrir y probar.
+            </h1>
+
+            <div class="hero-aside">
+              <p class="hero-lead">
+                Cada proyecto de este archivo está publicado en GitHub Pages con su propio diseño,
+                estructura de servicios y navegación funcional. Puedes abrir cualquiera en una
+                pestaña nueva o inspeccionarlo aquí mismo en escritorio y móvil.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#catalogo">
+                  <span>Explorar catálogo</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14" />
+                    <path d="m19 12-7 7-7-7" />
+                  </svg>
+                </a>
+                <a class="btn btn-secondary" href="#destacado">Ver proyecto destacado</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-ledger" aria-label="Resumen de rubros publicados">
+            <div class="ledger-item">
+              <span class="ledger-label">Óptica y salud</span>
+              <span class="ledger-value">Óptica Solano</span>
+            </div>
+            <div class="ledger-item">
+              <span class="ledger-label">Estética y barbería</span>
+              <span class="ledger-value">Aura Estética · Barbería Imperial</span>
+            </div>
+            <div class="ledger-item">
+              <span class="ledger-label">Gastronomía y repostería</span>
+              <span class="ledger-value">Dulce Detalle · Brasa Urbana</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Flagship Editorial Spotlight: Óptica Solano -->
+      <section id="destacado" class="spotlight" aria-labelledby="titulo-destacado">
+        <div class="container spotlight-grid">
+          <div class="spotlight-stage">
+            <div class="browser-frame" data-curtain>
+              <div class="browser-bar">
+                <span class="browser-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </span>
+                <span class="browser-url">n1ckgz.github.io/demo-optica-solano/</span>
+              </div>
+              <button
+                id="spotlight-frame-trigger"
+                type="button"
+                class="browser-viewport"
+                style="width: 100%; border: 0; padding: 0"
+                aria-label="Abrir vista previa interactiva de Óptica Solano"
+              >
+                <img
+                  src="./previews/optica-solano-desktop.webp"
+                  alt="Vista de escritorio del sitio web de Óptica Solano mostrando portada editorial y catálogo óptico"
+                  width="1440"
+                  height="900"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </button>
+            </div>
+
+            <div class="phone-frame" aria-hidden="true">
+              <div class="phone-screen">
+                <img
+                  src="./previews/optica-solano-mobile.webp"
+                  alt=""
+                  width="540"
+                  height="1168"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="spotlight-dossier">
+            <h2 id="titulo-destacado">Óptica Solano</h2>
+
+            <div class="spotlight-meta">
+              <span class="spotlight-tag">Pieza principal</span>
+              <span>Óptica independiente y gabinete clínico · Roma Norte</span>
+            </div>
+
+            <p class="spotlight-summary">
+              Desarrollado con Vite, TypeScript y CSS por capas sobre papel calizo mineral y
+              cobalto de estudio. Combina catálogo filtrable de armazones, comparador de índices
+              refractivos y agenda clínica con horarios reales de gabinete.
+            </p>
+
+            <ul class="spec-list">
+              <li>
+                <span class="spec-index">01</span>
+                <span>Dossier lateral por armazón con medidas milimétricas en tabla monoespaciada</span>
+              </li>
+              <li>
+                <span class="spec-index">02</span>
+                <span>Selector táctil de lentes 1.56, 1.60 y 1.67 sin recargar el documento</span>
+              </li>
+              <li>
+                <span class="spec-index">03</span>
+                <span>Fotografía WebP propia, fuentes autoalojadas y navegación completa con teclado</span>
+              </li>
+            </ul>
+
+            <div class="swatch-row" aria-label="Paleta cromática de Óptica Solano">
+              <span class="swatch-chip">
+                <span class="swatch-dot" style="background-color: #f3f2ec"></span>
+                <span class="mono">#F3F2EC</span>
+              </span>
+              <span class="swatch-chip">
+                <span class="swatch-dot" style="background-color: #121e24"></span>
+                <span class="mono">#121E24</span>
+              </span>
+              <span class="swatch-chip">
+                <span class="swatch-dot" style="background-color: #1b49c4"></span>
+                <span class="mono">#1B49C4</span>
+              </span>
+              <span class="swatch-chip">
+                <span class="swatch-dot" style="background-color: #1e4d3b"></span>
+                <span class="mono">#1E4D3B</span>
+              </span>
+            </div>
+
+            <div class="spotlight-actions">
+              <a
+                class="btn btn-primary"
+                href="https://n1ckgz.github.io/demo-optica-solano/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Abrir sitio en vivo</span>
+                <svg
+                  class="icon-ext"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+              <button id="spotlight-preview-btn" class="btn btn-secondary" type="button">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                  />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span>Vista previa interactiva</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Full Portfolio Showcase (All 5 Live Websites) -->
+      <section id="catalogo" class="catalog" aria-labelledby="titulo-catalogo">
+        <div class="container">
+          <div class="catalog-header">
+            <div>
+              <h2 id="titulo-catalogo">Catálogo completo</h2>
+              <p class="catalog-intro">
+                Filtra por giro o alterna entre la vista de exhibición y el índice tabular. Cada
+                entrada abre directamente su publicación en vivo o el inspector en escritorio y móvil.
+              </p>
+            </div>
+            <p id="catalog-count" class="catalog-count" aria-live="polite">
+              Mostrando 5 de 5 sitios
+            </p>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div
+              id="catalog-filters"
+              class="filter-group"
+              role="group"
+              aria-label="Filtrar sitios por categoría"
+            ></div>
+
+            <div class="view-switcher" role="group" aria-label="Cambiar vista del catálogo">
+              <button
+                class="view-btn"
+                type="button"
+                data-view-mode="exhibicion"
+                aria-pressed="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="7" height="7" x="3" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="14" rx="1" />
+                  <rect width="7" height="7" x="3" y="14" rx="1" />
+                </svg>
+                <span>Exhibición</span>
+              </button>
+              <button
+                class="view-btn"
+                type="button"
+                data-view-mode="indice"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 6h13" />
+                  <path d="M8 12h13" />
+                  <path d="M8 18h13" />
+                  <path d="M3 6h.01" />
+                  <path d="M3 12h.01" />
+                  <path d="M3 18h.01" />
+                </svg>
+                <span>Índice</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Exhibición View -->
+          <div id="view-exhibicion" class="view-panel">
+            <div id="gallery-grid" class="gallery-grid"></div>
+          </div>
+
+          <!-- Índice View -->
+          <div id="view-indice" class="view-panel" hidden>
+            <div class="index-layout">
+              <div id="index-list" class="index-table-wrap"></div>
+
+              <aside class="index-preview-pane" aria-label="Vista previa del sitio seleccionado">
+                <div class="browser-frame">
+                  <div class="browser-bar">
+                    <span class="browser-dots" aria-hidden="true">
+                      <span></span><span></span><span></span>
+                    </span>
+                    <span id="index-preview-url" class="browser-url">
+                      n1ckgz.github.io/demo-optica-solano/
+                    </span>
+                  </div>
+                  <div class="browser-viewport">
+                    <img
+                      id="index-preview-img"
+                      src="./previews/optica-solano-desktop.webp"
+                      alt="Vista previa del sitio seleccionado"
+                      width="1440"
+                      height="900"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+                <div class="index-preview-caption">
+                  <div>
+                    <p id="index-preview-title" class="index-preview-title">Óptica Solano</p>
+                    <p id="index-preview-sector" class="index-preview-sector">
+                      Óptica independiente y gabinete clínico
+                    </p>
+                  </div>
+                  <button id="index-preview-open" class="btn btn-secondary" type="button">
+                    Inspeccionar
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. Direct Inquiry Band & Archival Footer -->
+    <footer id="contacto" class="contact-band">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <h2>¿Buscas un sitio a la medida para tu negocio?</h2>
+            <p class="contact-copy">
+              Cada proyecto se plantea según tu catálogo, horarios reales y la forma en que
+              recibes citas o pedidos, listo para abrir rápido desde cualquier teléfono.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a
+              class="btn btn-on-accent"
+              href="https://wa.me/527561170294?text=Hola%2C%20vi%20tu%20archivo%20de%20P%C3%A1ginas%20de%20Muestra%20y%20me%20interesa%20un%20sitio%20web%20para%20mi%20negocio."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+              </svg>
+              <span>Escribir por WhatsApp</span>
+              <svg
+                class="icon-ext"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+            <a
+              class="btn btn-on-accent-outline"
+              href="https://github.com/N1CKGZ"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Repositorios en GitHub</span>
+              <svg
+                class="icon-ext"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-meta">
+          <p>N1CKGZ · Páginas de Muestra · Archivo público en GitHub Pages</p>
+          <div class="footer-links" aria-label="Acceso directo a los cinco sitios publicados">
+            <a href="https://n1ckgz.github.io/demo-optica-solano/" target="_blank" rel="noopener noreferrer">
+              Óptica Solano
+            </a>
+            <a href="https://n1ckgz.github.io/demo-aura-estetica/" target="_blank" rel="noopener noreferrer">
+              Aura Estética
+            </a>
+            <a href="https://n1ckgz.github.io/demo-barberia-imperial/" target="_blank" rel="noopener noreferrer">
+              Barbería Imperial
+            </a>
+            <a href="https://n1ckgz.github.io/demo-dulce-detalle/" target="_blank" rel="noopener noreferrer">
+              Dulce Detalle
+            </a>
+            <a href="https://n1ckgz.github.io/demo-fogon-editorial/" target="_blank" rel="noopener noreferrer">
+              Brasa Urbana
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Accessible Mobile Navigation Drawer -->
+    <dialog
+      id="mobile-drawer"
+      class="mobile-drawer"
+      aria-label="Menú de navegación móvil"
+    >
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <span class="brand-name">Páginas de Muestra</span>
+          <button
+            id="drawer-close"
+            class="icon-close-btn"
+            type="button"
+            aria-label="Cerrar menú"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="drawer-nav" aria-label="Secciones">
+          <a class="drawer-link" href="#destacado">Destacado</a>
+          <a class="drawer-link" href="#catalogo">Catálogo completo</a>
+          <a class="drawer-link" href="#contacto">Contacto</a>
+        </nav>
+
+        <div class="drawer-footer">
+          <p class="mono" data-site-count>05 sitios publicados</p>
+          <a
+            class="btn btn-primary"
+            href="https://wa.me/527561170294?text=Hola%2C%20vi%20tu%20archivo%20de%20P%C3%A1ginas%20de%20Muestra%20y%20me%20interesa%20un%20sitio%20web%20para%20mi%20negocio."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Escribir por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Accessible Interactive Preview Inspector Modal -->
+    <dialog
+      id="inspector-modal"
+      class="inspector-dialog"
+      aria-labelledby="inspector-title"
+    >
+      <div class="inspector-shell">
+        <div class="inspector-header">
+          <div class="inspector-title-group">
+            <h2 id="inspector-title" class="inspector-title">Vista previa</h2>
+            <span id="inspector-url" class="inspector-url"></span>
+          </div>
+
+          <div class="inspector-controls">
+            <div class="segmented" role="group" aria-label="Cambiar tamaño de pantalla">
+              <button
+                class="seg-btn"
+                type="button"
+                data-inspector-device="desktop"
+                aria-pressed="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="14" x="2" y="3" rx="2" />
+                  <path d="M8 21h8" />
+                  <path d="M12 17v4" />
+                </svg>
+                <span>Escritorio</span>
+              </button>
+              <button
+                class="seg-btn"
+                type="button"
+                data-inspector-device="mobile"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                  <path d="M12 18h.01" />
+                </svg>
+                <span>Móvil</span>
+              </button>
+            </div>
+
+            <div class="segmented" role="group" aria-label="Modo de visualización">
+              <button
+                class="seg-btn"
+                type="button"
+                data-inspector-mode="live"
+                aria-pressed="true"
+              >
+                <span>Sitio en vivo</span>
+              </button>
+              <button
+                class="seg-btn"
+                type="button"
+                data-inspector-mode="screenshot"
+                aria-pressed="false"
+              >
+                <span>Captura fiel</span>
+              </button>
+            </div>
+
+            <button
+              id="inspector-close"
+              class="icon-close-btn"
+              type="button"
+              aria-label="Cerrar vista previa"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="inspector-stage">
+          <div id="stage-viewport" class="stage-viewport" data-device="desktop">
+            <div id="stage-loading" class="stage-loading">
+              <p id="stage-loading-msg">Cargando sitio en vivo…</p>
+              <button id="stage-fallback-btn" class="btn btn-secondary" type="button">
+                Ver captura local al instante
+              </button>
+            </div>
+            <iframe
+              id="inspector-iframe"
+              class="stage-iframe"
+              src="about:blank"
+              title="Vista interactiva en vivo"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <img
+              id="inspector-screenshot"
+              class="stage-screenshot"
+              src="./previews/optica-solano-desktop.webp"
+              alt="Vista previa de Óptica Solano"
+              width="1440"
+              height="900"
+              hidden
+            />
+          </div>
+        </div>
+
+        <div class="inspector-footer">
+          <div class="inspector-meta">
+            <div id="inspector-swatches" class="swatch-row"></div>
+            <div id="inspector-stack" class="stack-list"></div>
+          </div>
+
+          <div class="inspector-links">
+            <a
+              id="inspector-repo-link"
+              class="btn btn-secondary"
+              href="https://github.com/N1CKGZ"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Ver repositorio</span>
+              <svg
+                class="icon-ext"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+            <a
+              id="inspector-live-link"
+              class="btn btn-primary"
+              href="https://n1ckgz.github.io/demo-optica-solano/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Abrir en pestaña nueva</span>
+              <svg
+                class="icon-ext"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

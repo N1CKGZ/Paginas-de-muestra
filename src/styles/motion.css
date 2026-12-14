@@ -1,0 +1,46 @@
+@layer motion {
+  /* Native @starting-style transitions for dialog modals & drawer */
+  .inspector-dialog[open] .inspector-shell {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 280ms var(--ease-editorial),
+      transform 340ms var(--ease-editorial);
+  }
+
+  @starting-style {
+    .inspector-dialog[open] .inspector-shell {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+  }
+
+  .mobile-drawer[open] .drawer-panel {
+    transform: translateX(0);
+    transition: transform 320ms var(--ease-editorial);
+  }
+
+  @starting-style {
+    .mobile-drawer[open] .drawer-panel {
+      transform: translateX(100%);
+    }
+  }
+
+  .split-line-mask {
+    overflow: hidden;
+    vertical-align: top;
+  }
+
+  .view-panel[hidden] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .inspector-dialog[open] .inspector-shell,
+    .mobile-drawer[open] .drawer-panel,
+    .browser-viewport img,
+    .card-shot img,
+    .stage-viewport {
+      transition: none;
+    }
+  }
+}

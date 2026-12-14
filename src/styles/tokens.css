@@ -1,0 +1,81 @@
+@layer tokens {
+  :root {
+    /* Archival Studio Palette — Mineral Chalk & Deep Pine Ink */
+    --bg-paper: #f6f7f6;
+    --bg-paper: oklch(0.973 0.003 180);
+
+    --bg-folio: #fbfcfb;
+    --bg-folio: oklch(0.989 0.002 180);
+
+    --bg-cotton: #ebeeec;
+    --bg-cotton: oklch(0.942 0.006 180);
+
+    --bg-chrome: #e1e5e3;
+    --bg-chrome: oklch(0.912 0.008 180);
+
+    --ink: #161615;
+    --ink: oklch(0.195 0.004 95);
+
+    --ink-secondary: #464540;
+    --ink-secondary: oklch(0.388 0.007 90);
+
+    --ink-muted: #5d5c56;
+    --ink-muted: oklch(0.472 0.008 90);
+
+    --accent: #15403b;
+    --accent: oklch(0.345 0.056 180);
+
+    --accent-hover: #0e2e2a;
+    --accent-hover: oklch(0.27 0.048 180);
+
+    --accent-on: #faf9f5;
+    --accent-on: oklch(0.985 0.005 95);
+
+    --accent-muted-on: #cfe0dc;
+    --accent-muted-on: oklch(0.885 0.02 180);
+
+    --accent-tint: color-mix(in oklch, var(--accent) 8%, var(--bg-paper));
+    --accent-tint-strong: color-mix(in oklch, var(--accent) 14%, var(--bg-paper));
+
+    --rule: color-mix(in oklch, var(--ink) 13%, transparent);
+    --rule-strong: color-mix(in oklch, var(--ink) 25%, transparent);
+    --rule-on-accent: color-mix(in oklch, var(--accent-on) 20%, transparent);
+
+    /* Typography */
+    --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Type scale (fluid clamp) */
+    --text-hero: clamp(2.45rem, 5.1vw, 4.65rem);
+    --text-h2: clamp(1.85rem, 3.2vw, 2.85rem);
+    --text-h3: clamp(1.25rem, 1.7vw, 1.55rem);
+    --text-lead: clamp(1.0625rem, 1.25vw, 1.2rem);
+    --text-body: 0.985rem;
+    --text-sm: 0.875rem;
+    --text-xs: 0.785rem;
+
+    /* Layout */
+    --container-max: 1360px;
+    --gutter: clamp(1.125rem, 3.2vw, 3rem);
+    --section-space: clamp(3.75rem, 7.5vw, 6.75rem);
+    --header-height: 4.5rem;
+
+    /* Shape-coded radii */
+    --radius-frame: 4px;
+    --radius-card: 12px;
+    --radius-control: 8px;
+    --radius-pill: 999px;
+
+    /* Motion */
+    --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-tactile: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-micro: 180ms;
+    --dur-ui: 320ms;
+    --dur-reveal: 760ms;
+
+    /* Elevation (used standalone without borders when soft depth is needed) */
+    --shadow-dialog: 0 28px 80px -24px color-mix(in oklch, var(--ink) 38%, transparent);
+    --shadow-float: 0 18px 42px -20px color-mix(in oklch, var(--ink) 26%, transparent);
+  }
+}
