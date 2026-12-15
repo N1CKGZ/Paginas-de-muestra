@@ -417,6 +417,20 @@
   }
 
   @media (max-width: 767px) {
+    .masthead-inner {
+      min-height: var(--header-height);
+      gap: 0.75rem;
+    }
+
+    .brand {
+      gap: 0.5rem;
+      min-height: 44px;
+    }
+
+    .brand-name {
+      font-size: 0.98rem;
+    }
+
     .masthead-nav,
     .brand-sub {
       display: none;
@@ -424,11 +438,175 @@
 
     .menu-toggle {
       display: inline-flex;
+      min-height: 44px;
+      padding: 0 0.85rem;
+      font-size: 0.84rem;
     }
 
+    /* Magazine-grade mobile hero */
+    .hero {
+      padding-top: 1.65rem;
+      padding-bottom: 1.75rem;
+    }
+
+    .hero-grid {
+      gap: 1.1rem;
+    }
+
+    .hero-headline {
+      font-size: clamp(1.95rem, 8.2vw, 2.35rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      max-width: 15.5ch;
+    }
+
+    .hero-aside {
+      gap: 1.15rem;
+      padding-bottom: 0;
+    }
+
+    .hero-lead {
+      font-size: 0.96rem;
+      line-height: 1.54;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.6rem;
+      width: 100%;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+      min-height: 48px;
+      justify-content: center;
+    }
+
+    /* Edge-to-edge horizontal snap rail for 5 business quick-links */
     .hero-ledger {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.5rem 0.75rem;
+      margin-top: 1.55rem;
+      padding-top: 1rem;
+      padding-bottom: 0.25rem;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.55rem;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      width: calc(100% + var(--gutter) * 2);
+      max-width: calc(100% + var(--gutter) * 2);
+    }
+
+    .hero-ledger::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ledger-jump {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      min-height: 54px;
+      min-width: 146px;
+      padding: 0.55rem 0.85rem;
+      margin-left: 0;
+      gap: 0.15rem;
+      background-color: var(--bg-folio);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-control);
+    }
+
+    .ledger-label {
+      font-size: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .ledger-value {
+      font-size: 0.94rem;
+      white-space: nowrap;
+    }
+
+    /* Tight, confident section headers & spacing */
+    .recommender-head,
+    .catalog-header {
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .recommender-intro,
+    .catalog-intro {
+      font-size: 0.94rem;
+      margin-top: 0.45rem;
+    }
+
+    .recommender-panel {
+      gap: 1.4rem;
+      padding-top: 1.2rem;
+    }
+
+    .catalog-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 0;
+      max-width: 100%;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      margin-bottom: 1.25rem;
+    }
+
+    .gallery-grid {
+      gap: 2rem;
+    }
+
+    .scope-grid {
+      gap: 1.5rem;
+    }
+
+    .scope-copy {
+      margin-top: 0.65rem;
+      font-size: 0.96rem;
+    }
+
+    .contact-band {
+      padding-block: 2.75rem 2rem;
+    }
+
+    .contact-grid {
+      gap: 1.45rem;
+      padding-bottom: 1.85rem;
+    }
+
+    .contact-copy {
+      margin-top: 0.7rem;
+      font-size: 0.96rem;
+    }
+
+    .contact-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.6rem;
+      width: 100%;
+    }
+
+    .contact-actions .btn {
+      width: 100%;
+      min-height: 48px;
+      justify-content: center;
+    }
+
+    .footer-meta {
+      padding-top: 1.25rem;
+      gap: 0.75rem;
+    }
+
+    .footer-links {
+      gap: 0.15rem 1rem;
+    }
+
+    .footer-links a {
+      min-height: 44px;
     }
   }
 }

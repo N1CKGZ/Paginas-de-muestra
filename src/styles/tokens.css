@@ -78,4 +78,11 @@
     --shadow-dialog: 0 28px 80px -24px color-mix(in oklch, var(--ink) 38%, transparent);
     --shadow-float: 0 18px 42px -20px color-mix(in oklch, var(--ink) 26%, transparent);
   }
+
+  @media (max-width: 767px) {
+    :root {
+      --header-height: 3.75rem;
+      --section-space: 2.75rem;
+    }
+  }
 }

@@ -30,6 +30,29 @@
     vertical-align: top;
   }
 
+  @media (max-width: 767px) {
+    .mobile-drawer[open] .drawer-panel {
+      transform: translateY(0);
+    }
+
+    @starting-style {
+      .mobile-drawer[open] .drawer-panel {
+        transform: translateY(100%);
+      }
+    }
+
+    .inspector-dialog[open] .inspector-shell {
+      transform: translateY(0);
+    }
+
+    @starting-style {
+      .inspector-dialog[open] .inspector-shell {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .inspector-dialog[open] .inspector-shell,
     .mobile-drawer[open] .drawer-panel,
