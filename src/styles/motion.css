@@ -30,10 +30,6 @@
     vertical-align: top;
   }
 
-  .view-panel[hidden] {
-    display: none;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .inspector-dialog[open] .inspector-shell,
     .mobile-drawer[open] .drawer-panel,

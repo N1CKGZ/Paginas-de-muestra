@@ -1,4 +1,4 @@
-import { type ProjectEntry, getProjectById } from '../data/projects';
+import { type ProjectEntry, buildWhatsAppUrl, getProjectById } from '../data/projects';
 import { setSmoothScrollPaused } from '../lib/motion';
 
 type DeviceMode = 'desktop' | 'mobile';
@@ -9,6 +9,9 @@ export interface InspectorController {
   close: () => void;
 }
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function initInspector(): InspectorController {
   const dialog = document.getElementById('inspector-modal') as HTMLDialogElement | null;
   const titleEl = document.getElementById('inspector-title');
@@ -18,11 +21,13 @@ export function initInspector(): InspectorController {
   const screenshot = document.getElementById('inspector-screenshot') as HTMLImageElement | null;
   const loadingEl = document.getElementById('stage-loading');
   const loadingMsg = document.getElementById('stage-loading-msg');
-  const switchScreenshotBtn = document.getElementById('stage-fallback-btn') as HTMLButtonElement | null;
+  const switchScreenshotBtn = document.getElementById(
+    'stage-fallback-btn'
+  ) as HTMLButtonElement | null;
   const liveLink = document.getElementById('inspector-live-link') as HTMLAnchorElement | null;
-  const repoLink = document.getElementById('inspector-repo-link') as HTMLAnchorElement | null;
-  const swatchesWrap = document.getElementById('inspector-swatches');
-  const stackWrap = document.getElementById('inspector-stack');
+  const quoteLink = document.getElementById('inspector-quote-link') as HTMLAnchorElement | null;
+  const idealEl = document.getElementById('inspector-ideal');
+  const benefitEl = document.getElementById('inspector-benefit');
   const closeBtn = document.getElementById('inspector-close') as HTMLButtonElement | null;
 
   const deviceButtons = Array.from(
@@ -95,7 +100,7 @@ export function initInspector(): InspectorController {
       loadTimer = window.setTimeout(() => {
         if (loadingMsg && !loadingEl.hidden) {
           loadingMsg.textContent =
-            'La carga externa tarda más de lo esperado. Puedes ver la captura local o abrir el sitio directo.';
+            'La carga externa tarda más de lo esperado. Puedes ver la captura fiel o abrir la demo en pestaña nueva.';
         }
       }, 5500);
     }
@@ -104,37 +109,14 @@ export function initInspector(): InspectorController {
   const populateMetadata = (project: ProjectEntry) => {
     if (titleEl) titleEl.textContent = project.title;
     if (urlEl) urlEl.textContent = project.liveUrl.replace(/^https?:\/\//, '');
+    if (idealEl) idealEl.textContent = project.idealFor;
+    if (benefitEl) benefitEl.textContent = project.salesBenefit;
     if (liveLink) liveLink.href = project.liveUrl;
-    if (repoLink) repoLink.href = project.repoUrl;
-
-    if (swatchesWrap) {
-      swatchesWrap.replaceChildren(
-        ...project.palette.map((swatch) => {
-          const chip = document.createElement('span');
-          chip.className = 'swatch-chip';
-
-          const dot = document.createElement('span');
-          dot.className = 'swatch-dot';
-          dot.style.backgroundColor = swatch.hex;
-
-          const label = document.createElement('span');
-          label.className = 'mono';
-          label.textContent = swatch.hex;
-
-          chip.append(dot, label);
-          return chip;
-        })
-      );
-    }
-
-    if (stackWrap) {
-      stackWrap.replaceChildren(
-        ...project.stack.map((tech) => {
-          const pill = document.createElement('span');
-          pill.className = 'stack-pill';
-          pill.textContent = tech;
-          return pill;
-        })
+    if (quoteLink) {
+      quoteLink.href = buildWhatsAppUrl(project.whatsappText);
+      quoteLink.setAttribute(
+        'aria-label',
+        `Cotizar una página similar a ${project.shortName} por WhatsApp`
       );
     }
   };
@@ -199,6 +181,24 @@ export function initInspector(): InspectorController {
   dialog?.addEventListener('click', (event) => {
     if (event.target === dialog) {
       close();
+    }
+  });
+
+  dialog?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !dialog.open) return;
+    const focusables = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+      (el) => !el.hidden && el.offsetParent !== null
+    );
+    if (focusables.length === 0) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   });
 

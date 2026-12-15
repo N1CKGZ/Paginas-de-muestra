@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Captures desktop (1440x900) and mobile (390x844) above-the-fold screenshots
-of all 5 live N1CKGZ demo websites from their local directories via temporary
-ephemeral static servers (ports 4181-4185), then invokes scripts/convert-webp.mjs
-to optimize them with sharp into public/previews/*.webp.
+of all 5 freshly built N1CKGZ demo websites from their local dist/ folders via
+temporary ephemeral static servers (ports 4181-4185), then invokes
+scripts/convert-webp.mjs to optimize them with sharp into public/previews/*.webp.
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ from __future__ import annotations
 import functools
 import http.server
 import os
+import shutil
 import subprocess
 import sys
 import threading
@@ -28,23 +29,23 @@ SITES = [
         "port": 4181,
     },
     {
-        "slug": "demo-aura-estetica",
-        "dir": "/home/antigravity/N1CKGZ/demo-aura-estetica",
+        "slug": "aura-estetica",
+        "dir": "/home/antigravity/N1CKGZ/demo-aura-estetica/dist",
         "port": 4182,
     },
     {
-        "slug": "demo-barberia-imperial",
-        "dir": "/home/antigravity/N1CKGZ/demo-barberia-imperial",
+        "slug": "barberia-imperial",
+        "dir": "/home/antigravity/N1CKGZ/demo-barberia-imperial/dist",
         "port": 4183,
     },
     {
-        "slug": "demo-dulce-detalle",
-        "dir": "/home/antigravity/N1CKGZ/demo-dulce-detalle",
+        "slug": "dulce-detalle",
+        "dir": "/home/antigravity/N1CKGZ/demo-dulce-detalle/dist",
         "port": 4184,
     },
     {
-        "slug": "demo-fogon-editorial",
-        "dir": "/home/antigravity/N1CKGZ/demo-fogon-editorial",
+        "slug": "fogon-editorial",
+        "dir": "/home/antigravity/N1CKGZ/demo-fogon-editorial/dist",
         "port": 4185,
     },
 ]
@@ -55,7 +56,9 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def start_server(directory: str, port: int) -> tuple[http.server.ThreadingHTTPServer, threading.Thread]:
+def start_server(
+    directory: str, port: int
+) -> tuple[http.server.ThreadingHTTPServer, threading.Thread]:
     handler = functools.partial(QuietHandler, directory=directory)
     server = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -63,20 +66,50 @@ def start_server(directory: str, port: int) -> tuple[http.server.ThreadingHTTPSe
     return server, thread
 
 
+def wait_for_assets(page) -> None:
+    page.evaluate(
+        """async () => {
+            if (document.fonts && document.fonts.ready) {
+                await document.fonts.ready;
+            }
+            const imgs = Array.from(document.querySelectorAll('img')).filter(
+                (img) => img.loading !== 'lazy' || img.getBoundingClientRect().top < window.innerHeight * 1.5
+            );
+            await Promise.all(
+                imgs.map((img) => {
+                    if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+                    return new Promise((resolve) => {
+                        img.addEventListener('load', resolve, { once: true });
+                        img.addEventListener('error', resolve, { once: true });
+                        setTimeout(resolve, 4000);
+                    });
+                })
+            );
+        }"""
+    )
+    page.wait_for_timeout(1500)
+
+
 def main() -> int:
     os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", "/opt/ms-playwright")
+    if TMP_DIR.exists():
+        shutil.rmtree(TMP_DIR)
     TMP_DIR.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Remove stale legacy preview files before generating fresh ones
+    for old_webp in OUT_DIR.glob("*.webp"):
+        old_webp.unlink()
 
     servers: list[http.server.ThreadingHTTPServer] = []
     try:
         for site in SITES:
             if not Path(site["dir"]).is_dir():
-                print(f"ERROR: Missing site directory: {site['dir']}", file=sys.stderr)
+                print(f"ERROR: Missing site dist directory: {site['dir']}", file=sys.stderr)
                 return 1
             srv, _ = start_server(site["dir"], site["port"])
             servers.append(srv)
-            print(f"Serving {site['slug']} at http://127.0.0.1:{site['port']}")
+            print(f"Serving {site['slug']} ({site['dir']}) at http://127.0.0.1:{site['port']}")
 
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
@@ -93,8 +126,7 @@ def main() -> int:
                     )
                     page_d = ctx_d.new_page()
                     page_d.goto(url, wait_until="networkidle", timeout=30000)
-                    page_d.evaluate("() => document.fonts ? document.fonts.ready : Promise.resolve()")
-                    page_d.wait_for_timeout(1300)
+                    wait_for_assets(page_d)
                     desktop_png = TMP_DIR / f"{slug}-desktop.png"
                     page_d.screenshot(path=str(desktop_png), full_page=False)
                     ctx_d.close()
@@ -110,8 +142,7 @@ def main() -> int:
                     )
                     page_m = ctx_m.new_page()
                     page_m.goto(url, wait_until="networkidle", timeout=30000)
-                    page_m.evaluate("() => document.fonts ? document.fonts.ready : Promise.resolve()")
-                    page_m.wait_for_timeout(1300)
+                    wait_for_assets(page_m)
                     mobile_png = TMP_DIR / f"{slug}-mobile.png"
                     page_m.screenshot(path=str(mobile_png), full_page=False)
                     ctx_m.close()
@@ -130,6 +161,10 @@ def main() -> int:
         cwd=str(ROOT),
         check=False,
     )
+
+    if TMP_DIR.exists():
+        shutil.rmtree(TMP_DIR)
+
     return result.returncode
 
 

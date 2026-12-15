@@ -3,14 +3,17 @@ import {
   PROJECTS,
   type CategoryId,
   type ProjectEntry,
+  buildWhatsAppUrl,
   getCategoryCount,
 } from '../data/projects';
 import { ICONS } from '../lib/icons';
-import { animateFlipChange } from '../lib/motion';
+import { animateFlipChange, prefersReducedMotion } from '../lib/motion';
 
 type ViewMode = 'exhibicion' | 'indice';
 
-export function initCatalog(onOpenPreview: (projectId: string, opener: HTMLElement) => void): void {
+export function initCatalog(
+  onOpenPreview: (projectId: string, opener: HTMLElement) => void
+): void {
   const filterWrap = document.getElementById('catalog-filters');
   const countEl = document.getElementById('catalog-count');
   const galleryPanel = document.getElementById('view-exhibicion');
@@ -44,7 +47,7 @@ export function initCatalog(onOpenPreview: (projectId: string, opener: HTMLEleme
 
       const count = document.createElement('span');
       count.className = 'filter-count';
-      count.textContent = String(getCategoryCount(cat.id));
+      count.textContent = `(${getCategoryCount(cat.id)})`;
 
       btn.append(label, count);
       btn.addEventListener('click', () => setCategory(cat.id));
@@ -52,7 +55,7 @@ export function initCatalog(onOpenPreview: (projectId: string, opener: HTMLEleme
     })
   );
 
-  // 2. Build all 5 Gallery cards once (surgical visibility toggling via GSAP Flip)
+  // 2. Build all 5 editorial catalog entries once (toggled via GSAP Flip)
   const cardElements: HTMLElement[] = PROJECTS.map((project) =>
     createProjectCard(project, onOpenPreview)
   );
@@ -80,7 +83,7 @@ export function initCatalog(onOpenPreview: (projectId: string, opener: HTMLEleme
       previewTitle.textContent = project.title;
     }
     if (previewSector) {
-      previewSector.textContent = project.sector;
+      previewSector.textContent = project.idealFor;
     }
   };
 
@@ -106,9 +109,8 @@ export function initCatalog(onOpenPreview: (projectId: string, opener: HTMLEleme
       cardElements.forEach((card) => {
         const matches = activeCategory === 'todos' || card.dataset.category === activeCategory;
         card.classList.toggle('is-hidden', !matches);
-        // Featured wide layout applies only when viewing the full catalog
         if (card.dataset.projectId === 'optica-solano') {
-          card.dataset.featured = activeCategory === 'todos' ? 'true' : 'false';
+          card.dataset.wide = activeCategory === 'todos' ? 'true' : 'false';
         }
       });
 
@@ -133,8 +135,8 @@ export function initCatalog(onOpenPreview: (projectId: string, opener: HTMLEleme
       const shown = visibleProjects.length;
       countEl.textContent =
         shown === 1
-          ? `Mostrando 1 de ${total} sitios`
-          : `Mostrando ${shown} de ${total} sitios`;
+          ? `Mostrando 1 de ${total} demos`
+          : `Mostrando ${shown} de ${total} demos`;
     }
   };
 
@@ -153,7 +155,7 @@ export function initCatalog(onOpenPreview: (projectId: string, opener: HTMLEleme
     const docWithVT = document as Document & {
       startViewTransition?: (cb: () => void) => void;
     };
-    if (typeof docWithVT.startViewTransition === 'function') {
+    if (!prefersReducedMotion() && typeof docWithVT.startViewTransition === 'function') {
       docWithVT.startViewTransition(applyView);
     } else {
       applyView();
@@ -173,21 +175,21 @@ function createProjectCard(
   onOpenPreview: (projectId: string, opener: HTMLElement) => void
 ): HTMLElement {
   const article = document.createElement('article');
-  article.className = 'project-card';
+  article.className = 'demo-entry';
   article.dataset.projectId = project.id;
   article.dataset.category = project.category;
-  if (project.featured) {
-    article.dataset.featured = 'true';
+  if (project.id === 'optica-solano') {
+    article.dataset.wide = 'true';
   }
 
-  // Media preview column
+  // Media preview column (clean single-frame browser shot, no nested borders)
   const media = document.createElement('div');
-  media.className = 'card-media';
+  media.className = 'demo-entry-media';
 
   const shotBtn = document.createElement('button');
   shotBtn.type = 'button';
   shotBtn.className = 'card-shot-trigger';
-  shotBtn.setAttribute('aria-label', `Abrir vista previa interactiva de ${project.title}`);
+  shotBtn.setAttribute('aria-label', `Inspeccionar ${project.title} en escritorio y móvil`);
 
   const shotBar = document.createElement('div');
   shotBar.className = 'browser-bar';
@@ -211,47 +213,14 @@ function createProjectCard(
 
   // Content body column
   const body = document.createElement('div');
-  body.className = 'card-body';
+  body.className = 'demo-entry-body';
 
   const metaRow = document.createElement('div');
   metaRow.className = 'card-meta-row';
-  metaRow.innerHTML = `<span class="card-index">${project.index} · ${project.categoryLabel}</span><span class="mono">${project.year}</span>`;
 
-  const title = document.createElement('h3');
-  title.className = 'card-title';
-  title.textContent = project.title;
-
-  const tagline = document.createElement('p');
-  tagline.className = 'card-tagline';
-  tagline.textContent = project.tagline;
-
-  let featuredExtra: HTMLElement | null = null;
-  if (project.featured) {
-    featuredExtra = document.createElement('div');
-    featuredExtra.className = 'card-featured-extra';
-
-    const summary = document.createElement('p');
-    summary.className = 'card-summary';
-    summary.textContent = project.summary;
-
-    const urlMeta = document.createElement('p');
-    urlMeta.className = 'card-repo-meta mono';
-    urlMeta.textContent = project.repoSlug;
-
-    featuredExtra.append(summary, urlMeta);
-  }
-
-  const detailsRow = document.createElement('div');
-  detailsRow.className = 'card-details-row';
-
-  const stackList = document.createElement('div');
-  stackList.className = 'stack-list';
-  project.stack.slice(0, project.featured ? 4 : 3).forEach((item) => {
-    const pill = document.createElement('span');
-    pill.className = 'stack-pill';
-    pill.textContent = item;
-    stackList.append(pill);
-  });
+  const indexSpan = document.createElement('span');
+  indexSpan.className = 'card-index';
+  indexSpan.textContent = project.categoryLabel;
 
   const paletteMini = document.createElement('div');
   paletteMini.className = 'palette-mini';
@@ -264,7 +233,38 @@ function createProjectCard(
     paletteMini.append(dot);
   });
 
-  detailsRow.append(stackList, paletteMini);
+  metaRow.append(indexSpan, paletteMini);
+
+  const title = document.createElement('h3');
+  title.className = 'card-title';
+  title.textContent = project.title;
+
+  const ideal = document.createElement('p');
+  ideal.className = 'demo-ideal';
+  ideal.textContent = project.idealFor;
+
+  const benefitWrap = document.createElement('div');
+  benefitWrap.className = 'demo-benefit';
+
+  const benefitLabel = document.createElement('span');
+  benefitLabel.className = 'demo-benefit-label';
+  benefitLabel.textContent = 'Por qué te ayuda a vender';
+
+  const benefitText = document.createElement('p');
+  benefitText.className = 'demo-benefit-copy';
+  benefitText.textContent = project.salesBenefit;
+
+  benefitWrap.append(benefitLabel, benefitText);
+
+  const featureTags = document.createElement('ul');
+  featureTags.className = 'feature-tag-list';
+  featureTags.setAttribute('aria-label', `Funciones principales de ${project.title}`);
+  project.featureTags.forEach((tag) => {
+    const li = document.createElement('li');
+    li.className = 'feature-tag';
+    li.textContent = tag;
+    featureTags.append(li);
+  });
 
   const actions = document.createElement('div');
   actions.className = 'card-actions';
@@ -274,20 +274,23 @@ function createProjectCard(
   liveLink.target = '_blank';
   liveLink.rel = 'noopener noreferrer';
   liveLink.className = 'btn btn-primary';
-  liveLink.innerHTML = `<span>Ver sitio en vivo</span>${ICONS.arrowUpRight}`;
+  liveLink.innerHTML = `<span>Probar demo en vivo</span>${ICONS.arrowUpRight}`;
 
   const previewBtn = document.createElement('button');
   previewBtn.type = 'button';
   previewBtn.className = 'btn btn-secondary';
-  previewBtn.innerHTML = `${ICONS.eye}<span>Vista previa</span>`;
+  previewBtn.innerHTML = `${ICONS.eye}<span>Inspeccionar</span>`;
   previewBtn.addEventListener('click', () => onOpenPreview(project.id, previewBtn));
 
-  actions.append(liveLink, previewBtn);
-  if (featuredExtra) {
-    body.append(metaRow, title, tagline, featuredExtra, detailsRow, actions);
-  } else {
-    body.append(metaRow, title, tagline, detailsRow, actions);
-  }
+  const quoteLink = document.createElement('a');
+  quoteLink.href = buildWhatsAppUrl(project.whatsappText);
+  quoteLink.target = '_blank';
+  quoteLink.rel = 'noopener noreferrer';
+  quoteLink.className = 'btn btn-ghost';
+  quoteLink.innerHTML = `<span>Cotizar similar</span>${ICONS.arrowUpRight}`;
+
+  actions.append(liveLink, previewBtn, quoteLink);
+  body.append(metaRow, title, ideal, benefitWrap, featureTags, actions);
   article.append(media, body);
 
   return article;
@@ -317,15 +320,15 @@ function createIndexRow(
   name.className = 'index-name';
   name.textContent = project.title;
 
-  const url = document.createElement('span');
-  url.className = 'index-url';
-  url.textContent = project.liveUrl.replace(/^https?:\/\//, '');
+  const ideal = document.createElement('span');
+  ideal.className = 'index-url';
+  ideal.textContent = project.idealFor;
 
-  titleCol.append(name, url);
+  titleCol.append(name, ideal);
 
   const sector = document.createElement('span');
   sector.className = 'index-sector';
-  sector.textContent = project.sector;
+  sector.textContent = project.businessTabLabel;
 
   const actions = document.createElement('div');
   actions.className = 'index-actions';
@@ -333,7 +336,7 @@ function createIndexRow(
   const previewBtn = document.createElement('button');
   previewBtn.type = 'button';
   previewBtn.className = 'btn btn-secondary';
-  previewBtn.innerHTML = `${ICONS.eye}<span>Vista previa</span>`;
+  previewBtn.innerHTML = `${ICONS.eye}<span>Inspeccionar</span>`;
   previewBtn.addEventListener('click', () => onOpenPreview(project.id, previewBtn));
 
   const liveLink = document.createElement('a');
@@ -341,7 +344,7 @@ function createIndexRow(
   liveLink.target = '_blank';
   liveLink.rel = 'noopener noreferrer';
   liveLink.className = 'btn btn-primary';
-  liveLink.setAttribute('aria-label', `Abrir ${project.title} en vivo`);
+  liveLink.setAttribute('aria-label', `Probar demo en vivo de ${project.title}`);
   liveLink.innerHTML = `<span>Abrir</span>${ICONS.arrowUpRight}`;
 
   actions.append(previewBtn, liveLink);

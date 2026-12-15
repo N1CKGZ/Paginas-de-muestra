@@ -1,5 +1,8 @@
 import { setSmoothScrollPaused } from '../lib/motion';
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function initMobileDrawer(): void {
   const toggleBtn = document.getElementById('menu-toggle') as HTMLButtonElement | null;
   const drawer = document.getElementById('mobile-drawer') as HTMLDialogElement | null;
@@ -27,6 +30,24 @@ export function initMobileDrawer(): void {
   drawer.addEventListener('click', (event) => {
     if (event.target === drawer) {
       closeDrawer();
+    }
+  });
+
+  drawer.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !drawer.open) return;
+    const focusables = Array.from(drawer.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+      (el) => !el.hidden && el.offsetParent !== null
+    );
+    if (focusables.length === 0) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   });
 
